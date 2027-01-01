@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Bethany Particle — EPK</title>
+  <title>The Bethany Particle — Electronic Press Kit</title>
   <meta name="description" content="Official Electronic Press Kit for The Bethany Particle — a two-piece duo featuring Ari and Bethany. Stream The Burden of a Soul." />
 
   <!-- Social & email link preview metadata -->
@@ -17,13 +17,13 @@
   <meta name="twitter:description" content="Two-piece duo featuring Ari and Bethany. Stream The Burden of a Soul and contact for booking." />
   <meta name="twitter:image" content="https://maxxpower18.github.io/the-bethany-particle-epk/band-photo.jpg" />
 
-  <!-- Inline SVG favicon (prevents 404 favicon errors in browser console) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23181716'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23c96446'/%3E%3C/svg%3E" />
+  <!-- Twin-orbit inline SVG favicon echoing the band emblem -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161513'/%3E%3Cg fill='none' stroke='%23efe9de' stroke-width='1.4'%3E%3Cellipse cx='16' cy='16' rx='11' ry='6' transform='rotate(45 16 16)'/%3E%3Cellipse cx='16' cy='16' rx='11' ry='6' transform='rotate(-45 16 16)'/%3E%3C/g%3E%3Ccircle cx='23.5' cy='8.5' r='2' fill='%23d47052'/%3E%3Ccircle cx='23.5' cy='23.5' r='2' fill='%23d47052'/%3E%3C/svg%3E" />
 
-  <!-- Clean, simple typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Editorial serif + warm interface sans + mono specs -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -32,17 +32,24 @@
       theme: {
         extend: {
           colors: {
-            bgBase: '#181716',
-            bgCard: '#201e1c',
-            bgHover: '#282523',
-            borderSubtle: '#322f2c',
-            textMain: '#eae5dd',
-            textMuted: '#9c968c',
-            accent: '#c96446',
-            accentHover: '#b35337',
+            well: '#12110f',
+            canvas: '#161513',
+            surface: '#1c1a18',
+            raised: '#262421',
+            ink: '#efe9de',
+            secondary: '#aaa398',
+            muted: '#8a847a',
+            accent: '#d47052',
+            accentText: '#e08265',
+            paper: '#f5f1e8',
           },
           fontFamily: {
-            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['"Newsreader"', 'Georgia', 'serif'],
+            sans: ['"Instrument Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          transitionTimingFunction: {
+            out: 'cubic-bezier(0.22, 1, 0.36, 1)',
           }
         }
       }
@@ -50,16 +57,110 @@
   </script>
 
   <style>
-    /* Faded, sun-washed black background */
-    body {
-      background-color: #181716;
-      background-image: radial-gradient(circle at 50% 0%, #211f1d 0%, #161514 100%);
-      color: #eae5dd;
+    :root {
+      --bg-well: #12110f;
+      --bg-canvas: #161513;
+      --bg-surface: #1c1a18;
+      --bg-raised: #262421;
+      --hairline: rgba(239, 233, 222, 0.08);
+      --hairline-strong: rgba(239, 233, 222, 0.16);
+      --ink: #efe9de;
+      --secondary: #aaa398;
+      --muted: #8a847a;
+      --accent: #d47052;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Subtle film tone for press photo */
-    .photo-grade {
-      filter: contrast(1.04) saturate(0.9);
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--ink);
+      font-feature-settings: "kern" 1, "liga" 1;
+    }
+
+    .hairline {
+      border-color: var(--hairline);
+    }
+
+    .hairline-strong {
+      border-color: var(--hairline-strong);
+    }
+
+    .btn-primary {
+      background-color: var(--ink);
+      color: var(--bg-canvas);
+      transition: background-color 150ms var(--ease), color 150ms var(--ease), transform 150ms var(--ease);
+    }
+    .btn-primary:hover {
+      background-color: #f8f4ec;
+    }
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-raised);
+      color: var(--ink);
+      border: 1px solid var(--hairline);
+      box-shadow: inset 0 1px 0 rgba(239, 233, 222, 0.08);
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 150ms var(--ease);
+    }
+    .btn-secondary:hover {
+      background-color: #2d2a26;
+      border-color: var(--hairline-strong);
+    }
+    .btn-secondary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-ghost {
+      color: var(--secondary);
+      transition: color 150ms var(--ease), background-color 150ms var(--ease);
+    }
+    .btn-ghost:hover {
+      color: var(--ink);
+      background-color: rgba(239, 233, 222, 0.05);
+    }
+
+    .focus-ring:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--accent);
+    }
+
+    /* Single quiet load entrance */
+    @keyframes fadeRise {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .enter {
+      animation: fadeRise 420ms var(--ease) both;
+    }
+    .enter-delay-1 { animation-delay: 50ms; }
+    .enter-delay-2 { animation-delay: 100ms; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .enter, .enter-delay-1, .enter-delay-2 {
+        animation: none;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* Toast transition */
+    #toast {
+      transition: opacity 180ms var(--ease), transform 180ms var(--ease);
+    }
+    #toast.is-hidden {
+      opacity: 0;
+      transform: translateY(6px);
+      pointer-events: none;
     }
   </style>
 
@@ -76,320 +177,495 @@
     };
   </script>
 </head>
-<body class="font-sans antialiased selection:bg-accent selection:text-white relative min-h-screen">
+<body class="font-sans antialiased selection:bg-accent selection:text-well min-h-screen">
 
-  <!-- Subtle analog grain overlay -->
-  <svg aria-hidden="true" class="pointer-events-none fixed inset-0 z-50 h-full w-full opacity-[0.035]">
-    <filter id="film-grain">
-      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" />
-      <feColorMatrix type="saturate" values="0" />
-    </filter>
-    <rect width="100%" height="100%" filter="url(#film-grain)" />
-  </svg>
-
-  <!-- Subtle bottom-right toast notification -->
-  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden rounded border border-borderSubtle bg-bgCard px-4 py-2.5 text-xs font-medium text-textMain shadow-lg">
+  <!-- Toast notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="is-hidden fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-[10px] border hairline-strong bg-raised px-4 py-3 text-sm font-medium text-ink shadow-[0_8px_24px_rgba(0,0,0,0.45)]"
+  >
+    <svg class="h-4 w-4 shrink-0 text-accentText" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12" />
+    </svg>
     <span id="toast-message">Copied to clipboard</span>
   </div>
 
-  <!-- Main Container -->
-  <div class="mx-auto max-w-4xl px-5 py-8 sm:px-8 sm:py-14">
+  <!-- Quiet Top Navigation -->
+  <header class="sticky top-0 z-40 border-b hairline bg-canvas/95 backdrop-blur-sm">
+    <div class="mx-auto flex h-16 max-w-5xl items-center justify-between px-6 sm:px-8">
+      <a href="#top" class="focus-ring inline-flex items-center gap-3 rounded-lg py-1 pr-2">
+        <img
+          src="band-logo-light.png"
+          alt=""
+          width="32"
+          height="32"
+          class="h-8 w-8 shrink-0 select-none object-contain"
+        />
+        <span class="font-serif text-[18px] font-medium leading-none tracking-[-0.01em] text-ink">
+          The Bethany Particle
+        </span>
+      </a>
 
-    <!-- Header -->
-    <header class="border-b border-borderSubtle pb-6">
-      <div class="flex flex-col justify-between gap-5 md:flex-row md:items-end">
-        <div class="flex items-center gap-4 sm:gap-5">
-          <img
-            src="band-logo-light.png"
-            alt="The Bethany Particle logo"
-            width="96"
-            height="96"
-            class="h-20 w-20 sm:h-24 sm:w-24 shrink-0 select-none object-contain"
-          />
-          <div>
-            <p class="text-xs font-medium uppercase tracking-widest text-textMuted">
-              Electronic Press Kit
-            </p>
-            <h1 class="mt-1 text-2xl font-bold tracking-tight text-textMain sm:text-4xl">
-              The Bethany Particle
-            </h1>
-            <p class="mt-1.5 text-sm text-textMuted">
-              Ari &amp; Bethany &bull; Two-Piece Duo &bull; California
-            </p>
+      <!-- Desktop nav -->
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1">
+        <a href="#bio" class="focus-ring btn-ghost rounded-lg px-3 py-2 text-sm font-normal">Bio</a>
+        <a href="#music" class="focus-ring btn-ghost rounded-lg px-3 py-2 text-sm font-normal">Music</a>
+        <a href="#video" class="focus-ring btn-ghost rounded-lg px-3 py-2 text-sm font-normal">Video</a>
+        <a href="#press" class="focus-ring btn-ghost rounded-lg px-3 py-2 text-sm font-normal">Press</a>
+        <a href="#booking" class="focus-ring btn-secondary ml-3 inline-flex h-9 items-center rounded-lg px-4 text-sm font-medium">
+          Booking
+        </a>
+      </nav>
+
+      <!-- Mobile nav toggle -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Toggle navigation menu"
+        class="focus-ring btn-secondary inline-flex h-9 w-9 items-center justify-center rounded-lg md:hidden"
+      >
+        <svg id="menu-icon-open" class="h-4 w-4 text-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+        <svg id="menu-icon-close" class="hidden h-4 w-4 text-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile nav panel -->
+    <nav id="mobile-menu" aria-label="Mobile navigation" class="hidden border-t hairline bg-canvas px-6 py-4 md:hidden">
+      <div class="flex flex-col gap-1">
+        <a href="#bio" class="mobile-nav-link focus-ring rounded-lg px-3 py-2 text-sm text-secondary hover:bg-surface hover:text-ink">Bio</a>
+        <a href="#music" class="mobile-nav-link focus-ring rounded-lg px-3 py-2 text-sm text-secondary hover:bg-surface hover:text-ink">Music</a>
+        <a href="#video" class="mobile-nav-link focus-ring rounded-lg px-3 py-2 text-sm text-secondary hover:bg-surface hover:text-ink">Video</a>
+        <a href="#press" class="mobile-nav-link focus-ring rounded-lg px-3 py-2 text-sm text-secondary hover:bg-surface hover:text-ink">Press</a>
+        <a href="#booking" class="mobile-nav-link focus-ring mt-2 inline-flex h-10 items-center justify-center rounded-lg btn-secondary text-sm font-medium">Booking</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top" class="mx-auto max-w-5xl px-6 sm:px-8">
+
+    <!-- Editorial Split Hero: Identity + Press Portrait -->
+    <section class="py-12 sm:py-16 lg:py-20">
+      <div class="grid grid-cols-1 items-center gap-12 md:grid-cols-12 md:gap-12">
+
+        <!-- Left column: Title, context, primary/secondary actions, liner-note facts -->
+        <div class="enter md:col-span-7">
+          <div class="inline-flex items-center gap-2 text-sm text-muted">
+            <!-- Signature twin-orbit mark echoing band-logo-light.png -->
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <ellipse cx="12" cy="12" rx="9" ry="4.5" transform="rotate(45 12 12)" stroke="#8a847a" stroke-width="1.25" />
+              <ellipse cx="12" cy="12" rx="9" ry="4.5" transform="rotate(-45 12 12)" stroke="#8a847a" stroke-width="1.25" />
+              <circle cx="18" cy="6" r="1.5" fill="#d47052" />
+              <circle cx="18" cy="18" r="1.5" fill="#d47052" />
+            </svg>
+            <span>Electronic press kit</span>
+            <span aria-hidden="true" class="text-muted/50">/</span>
+            <span class="font-mono text-xs tracking-[0.01em] text-muted">California</span>
           </div>
+
+          <h1 class="mt-4 font-serif text-[40px] font-normal leading-[1.06] tracking-[-0.025em] text-ink sm:text-[56px]">
+            The Bethany Particle
+          </h1>
+
+          <p class="mt-6 max-w-lg text-[18px] leading-[1.55] text-secondary">
+            Two-piece duo featuring Ari and Bethany. Debut full-length album The Burden of a Soul out now on all platforms.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href="https://distrokid.com/hyperfollow/thebethanyparticle/the-burden-of-a-soul?ref=release"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="focus-ring btn-primary inline-flex h-11 items-center gap-2 rounded-lg px-5 text-sm font-medium"
+            >
+              <span>Listen on all platforms</span>
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="7 7 17 7 17 17" />
+              </svg>
+            </a>
+
+            <a
+              href="#booking"
+              class="focus-ring btn-secondary inline-flex h-11 items-center gap-2 rounded-lg px-5 text-sm font-medium"
+            >
+              <span>Booking inquiries</span>
+            </a>
+          </div>
+
+          <!-- Liner-note facts strip -->
+          <dl class="mt-12 grid grid-cols-2 gap-x-8 gap-y-6 border-t hairline pt-6 sm:grid-cols-[auto_auto_auto_1fr]">
+            <div>
+              <dt class="font-mono text-xs tracking-[0.01em] text-muted">Format</dt>
+              <dd class="mt-1 text-sm font-medium text-ink">Two-piece duo</dd>
+            </div>
+            <div>
+              <dt class="font-mono text-xs tracking-[0.01em] text-muted">Members</dt>
+              <dd class="mt-1 text-sm font-medium text-ink">Ari &amp; Bethany</dd>
+            </div>
+            <div>
+              <dt class="font-mono text-xs tracking-[0.01em] text-muted">Location</dt>
+              <dd class="mt-1 text-sm font-medium text-ink">California</dd>
+            </div>
+            <div>
+              <dt class="font-mono text-xs tracking-[0.01em] text-muted">Latest album</dt>
+              <dd class="mt-1 text-sm font-medium text-ink">
+                <a
+                  href="https://distrokid.com/hyperfollow/thebethanyparticle/the-burden-of-a-soul?ref=release"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="focus-ring rounded underline decoration-[rgba(239,233,222,0.28)] underline-offset-4 transition-colors duration-150 hover:decoration-accent"
+                >
+                  The Burden of a Soul
+                </a>
+              </dd>
+            </div>
+          </dl>
         </div>
 
-        <nav aria-label="Page sections" class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-textMuted shrink-0">
-          <a href="#bio" class="hover:text-textMain transition-colors">Bio</a>
-          <a href="#music" class="hover:text-textMain transition-colors">Music</a>
-          <a href="#video" class="hover:text-textMain transition-colors">Video</a>
-          <a href="#press" class="hover:text-textMain transition-colors">Press</a>
-          <a href="#booking" class="font-medium text-accent hover:text-accentHover transition-colors">Booking</a>
-        </nav>
-      </div>
-    </header>
+        <!-- Right column: Moment 1 — Editorial press portrait -->
+        <figure class="enter enter-delay-1 md:col-span-5">
+          <div class="overflow-hidden rounded-2xl border hairline bg-well">
+            <div class="relative aspect-[4/5] w-full">
+              <img
+                id="band-photo-img"
+                src="band-photo.jpg"
+                alt="Bethany and Ari of The Bethany Particle standing outdoors in front of ivy in California sunlight"
+                width="960"
+                height="1200"
+                fetchpriority="high"
+                class="h-full w-full object-cover object-top"
+                onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src='01-20261206_132449(1).jpg';}else{showPhotoFallback(this);}"
+              />
 
-    <!-- Bio & Band Photo -->
-    <section id="bio" class="mt-10 grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-10">
-
-      <!-- Left Column: Band Photo & At-a-Glance Facts (5 cols) -->
-      <div class="md:col-span-5 space-y-4">
-        <div class="overflow-hidden rounded border border-borderSubtle bg-bgCard">
-          <div class="relative aspect-[4/5] w-full bg-[#121110]">
-            <!-- Prefers web-safe band-photo.jpg, falls back to original camera filename -->
-            <img
-              id="band-photo-img"
-              src="band-photo.jpg"
-              alt="Bethany and Ari of The Bethany Particle"
-              class="h-full w-full object-cover object-top photo-grade"
-              onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src='01-20261206_132449(1).jpg';}else{showPhotoFallback(this);}"
-            />
-
-            <!-- Single clean fallback if photo fails to load -->
-            <div id="photo-fallback" class="hidden h-full w-full flex-col items-center justify-center p-6 text-center">
-              <p class="text-sm font-medium text-textMain">The Bethany Particle</p>
-              <p class="mt-1.5 text-xs leading-relaxed text-textMuted">
-                Press photo unavailable. Email <a href="mailto:thebethanyparticle@gmail.com" class="underline hover:text-textMain">thebethanyparticle@gmail.com</a> for high-res images.
-              </p>
+              <!-- Fallback if photo fails to load -->
+              <div id="photo-fallback" class="hidden h-full w-full flex-col items-center justify-center p-8 text-center">
+                <p class="font-serif text-lg text-ink">The Bethany Particle</p>
+                <p class="mt-2 text-sm leading-relaxed text-secondary">
+                  Press photo unavailable. Email <a href="mailto:thebethanyparticle@gmail.com" class="underline hover:text-ink">thebethanyparticle@gmail.com</a> for high-resolution images.
+                </p>
+              </div>
             </div>
           </div>
 
-          <div class="border-t border-borderSubtle px-3.5 py-2.5 text-xs text-textMuted">
-            <span id="photo-caption">Bethany &amp; Ari &mdash; The Bethany Particle</span>
+          <figcaption id="photo-caption" class="mt-3 flex items-center justify-between font-mono text-xs tracking-[0.01em] text-muted">
+            <span>Bethany &amp; Ari</span>
+            <span>Press photo · 300 DPI available</span>
+          </figcaption>
+        </figure>
+
+      </div>
+    </section>
+
+    <!-- Biography -->
+    <section id="bio" class="scroll-mt-20 border-t hairline py-16 sm:py-20">
+      <div class="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-12">
+
+        <!-- Left rail -->
+        <div class="md:col-span-4">
+          <h2 class="font-serif text-[32px] font-normal leading-[1.15] tracking-[-0.015em] text-ink">
+            Biography
+          </h2>
+          <p class="mt-3 text-sm leading-[1.6] text-muted">
+            Third-person press copy ready for show listings, radio notes, and features
+          </p>
+
+          <div class="mt-6">
+            <button
+              id="copy-bio-btn"
+              type="button"
+              class="focus-ring btn-secondary inline-flex h-10 items-center gap-2 rounded-lg px-4 text-sm font-medium"
+            >
+              <svg class="h-4 w-4 shrink-0 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span>Copy bio</span>
+            </button>
           </div>
         </div>
 
-        <!-- Compact EPK facts to anchor the left column -->
-        <dl class="divide-y divide-borderSubtle rounded border border-borderSubtle bg-bgCard text-xs">
-          <div class="flex items-center justify-between gap-4 px-4 py-2.5">
-            <dt class="text-textMuted">Format</dt>
-            <dd class="font-medium text-textMain">Two-Piece Duo</dd>
-          </div>
-          <div class="flex items-center justify-between gap-4 px-4 py-2.5">
-            <dt class="text-textMuted">Members</dt>
-            <dd class="font-medium text-textMain">Ari &amp; Bethany</dd>
-          </div>
-          <div class="flex items-center justify-between gap-4 px-4 py-2.5">
-            <dt class="text-textMuted">Location</dt>
-            <dd class="font-medium text-textMain">California</dd>
-          </div>
-          <div class="flex items-center justify-between gap-4 px-4 py-2.5">
-            <dt class="text-textMuted">Latest Album</dt>
-            <dd class="font-medium text-textMain">
-              <a
-                href="https://distrokid.com/hyperfollow/thebethanyparticle/the-burden-of-a-soul?ref=release"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="underline decoration-borderSubtle underline-offset-2 hover:decoration-accent transition-colors"
-              >
-                The Burden of a Soul
-              </a>
-            </dd>
-          </div>
-        </dl>
-      </div>
+        <!-- Right editorial text column (approved copy preserved verbatim) -->
+        <div class="md:col-span-8">
+          <p id="one-liner-text" class="text-[18px] leading-[1.65] text-ink">
+            The Bethany Particle is a duo made of Ari and Bethany. The prolific composer meets the prolific lyricist. Intriguing grungy musical space occupied with seductively sweet vocal melodies in groovy rhythmic ear candy that scratches the itches in the music craving part of your brain.
+          </p>
 
-      <!-- Right Column: Full-Width Bio & Members (7 cols) -->
-      <div class="md:col-span-7 flex flex-col justify-between space-y-6">
-        <div class="space-y-6">
-          <div>
-            <h2 class="text-xs font-semibold uppercase tracking-widest text-textMuted">
-              Biography
-            </h2>
-
-            <!-- Editorial lead paragraph -->
-            <p id="one-liner-text" class="mt-3 border-l-2 border-accent pl-4 text-base sm:text-[17px] leading-relaxed text-textMain">
-              The Bethany Particle is a duo made of Ari and Bethany. The prolific composer meets the prolific lyricist. Intriguing grungy musical space occupied with seductively sweet vocal melodies in groovy rhythmic ear candy that scratches the itches in the music craving part of your brain.
-            </p>
-          </div>
-
-          <!-- Full bio copy: member cards side-by-side + origin story -->
-          <div id="full-bio-container" class="space-y-6">
-            <div class="grid grid-cols-1 gap-5 border-t border-b border-borderSubtle py-5 sm:grid-cols-2">
-              <div class="space-y-1.5">
-                <h3 class="text-sm font-semibold text-textMain">Ari</h3>
-                <div class="text-[11px] uppercase tracking-wider text-textMuted">
-                  Guitar &bull; Bass &bull; Keyboards
-                </div>
-                <p class="pt-1 text-sm leading-relaxed text-textMain/85">
+          <div id="full-bio-container" class="mt-8">
+            <div class="grid grid-cols-1 gap-8 border-y hairline py-8 sm:grid-cols-2">
+              <div>
+                <h3 class="text-base font-medium text-ink">Ari</h3>
+                <p class="mt-1 font-mono text-xs tracking-[0.01em] text-muted">
+                  Guitar, bass, keyboards
+                </p>
+                <p class="mt-3 text-[15px] leading-[1.65] text-secondary">
                   Ari is a local musician and aspiring mixing engineer who has been making music for 20+ years. Ari plays guitar, bass and keyboards.
                 </p>
               </div>
 
-              <div class="space-y-1.5">
-                <h3 class="text-sm font-semibold text-textMain">Bethany</h3>
-                <div class="text-[11px] uppercase tracking-wider text-textMuted">
-                  Vocals &bull; Lyrics
-                </div>
-                <p class="pt-1 text-sm leading-relaxed text-textMain/85">
+              <div>
+                <h3 class="text-base font-medium text-ink">Bethany</h3>
+                <p class="mt-1 font-mono text-xs tracking-[0.01em] text-muted">
+                  Vocals, lyrics
+                </p>
+                <p class="mt-3 text-[15px] leading-[1.65] text-secondary">
                   The lyricist of the duo, Bethany, is a local singer/songwriter who has 20+ years of songwriting experience.
                 </p>
               </div>
             </div>
 
-            <div class="space-y-2">
-              <h3 class="text-xs font-semibold uppercase tracking-widest text-textMuted">
-                How It Started
-              </h3>
-              <p class="text-sm sm:text-[15px] leading-relaxed text-textMain/90">
+            <div class="mt-8">
+              <h3 class="text-base font-medium text-ink">How it started</h3>
+              <p class="mt-3 text-[15px] leading-[1.65] text-secondary">
                 It all began when Ari finally decided to try to find a local vocalist after making a couple of instrumentals. When Bethany responded with her take on two of Ari&rsquo;s instrumentals, the fusion and synergy between the two musical parts was instant, almost as if meant to be. Shortly after, Ari and Bethany began creating song after new song, and they knew that they needed to release this music for everyone to hear.
               </p>
             </div>
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-3 pt-1">
-          <button
-            id="copy-bio-btn"
-            type="button"
-            class="rounded border border-borderSubtle bg-bgCard px-4 py-2 text-xs font-medium text-textMain hover:bg-bgHover transition-colors"
-          >
-            Copy Bio
-          </button>
-          <span class="text-xs text-textMuted">Copies full third-person press bio</span>
-        </div>
       </div>
-
     </section>
 
-    <!-- Music & Releases -->
-    <section id="music" class="mt-14 border-t border-borderSubtle pt-10">
-      <div class="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 class="text-xl font-bold tracking-tight text-textMain">
+    <!-- Music & Releases: Moment 2 — Tactile Record Sleeve Feature -->
+    <section id="music" class="scroll-mt-20 border-t hairline py-16 sm:py-20">
+      <div class="flex flex-wrap items-baseline justify-between gap-4">
+        <h2 class="font-serif text-[32px] font-normal leading-[1.15] tracking-[-0.015em] text-ink">
           Music
         </h2>
-        <span class="text-xs text-textMuted">Distributed via DistroKid</span>
+        <span class="font-mono text-xs tracking-[0.01em] text-muted">
+          Distributed via DistroKid
+        </span>
       </div>
 
-      <div class="mt-6">
-        <!-- Released Full-Length Album -->
-        <div class="rounded border border-borderSubtle bg-bgCard p-6 sm:p-8">
-          <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
-            <div class="space-y-2.5">
-              <div class="flex items-center gap-3">
-                <span class="text-xs font-medium uppercase tracking-wider text-accent">Out Now</span>
-                <span class="text-xs text-textMuted">&bull; Full-Length Album</span>
-              </div>
+      <div class="mt-8 rounded-2xl border hairline bg-surface p-6 sm:p-8">
+        <div class="grid grid-cols-1 items-center gap-8 md:grid-cols-12">
 
-              <h3 class="text-2xl font-bold tracking-tight text-textMain">
-                The Burden of a Soul
-              </h3>
+          <!-- Matte black LP sleeve emblem tile (nested radius: 16px card, 24px+ padding -> 12px inner) -->
+          <div class="md:col-span-4">
+            <div class="relative mx-auto flex aspect-square w-full max-w-[240px] items-center justify-center rounded-xl border hairline bg-well p-6 shadow-[inset_0_1px_0_rgba(239,233,222,0.06)] md:mx-0">
+              <img
+                src="band-logo-light.png"
+                alt="The Bethany Particle orbital emblem"
+                width="192"
+                height="192"
+                class="h-full w-full select-none object-contain"
+              />
+            </div>
+          </div>
 
-              <p class="max-w-xl text-sm leading-relaxed text-textMuted">
-                The debut full-length album from The Bethany Particle. Stream it now across all major platforms via DistroKid.
-              </p>
+          <!-- Release details & streaming actions -->
+          <div class="md:col-span-8">
+            <div class="flex items-center gap-3 text-sm">
+              <span class="inline-flex items-center gap-2 font-medium text-accentText">
+                <span class="h-2 w-2 rounded-full bg-accent" aria-hidden="true"></span>
+                <span>Out now</span>
+              </span>
+              <span aria-hidden="true" class="text-muted/50">/</span>
+              <span class="font-mono text-xs tracking-[0.01em] text-muted">Full-length album</span>
             </div>
 
-            <div class="flex flex-col gap-2.5 sm:items-end shrink-0">
+            <h3 class="mt-3 font-serif text-[32px] font-normal leading-[1.12] tracking-[-0.02em] text-ink sm:text-[40px]">
+              The Burden of a Soul
+            </h3>
+
+            <p class="mt-4 max-w-xl text-[15px] leading-[1.65] text-secondary">
+              The debut full-length album from The Bethany Particle. Stream it now across all major platforms via DistroKid.
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href="https://distrokid.com/hyperfollow/thebethanyparticle/the-burden-of-a-soul?ref=release"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="w-full sm:w-auto rounded bg-accent px-5 py-3 text-center text-xs font-semibold text-white hover:bg-accentHover transition-colors"
+                class="focus-ring btn-primary inline-flex h-11 items-center gap-2 rounded-lg px-5 text-sm font-medium"
               >
-                Listen on All Platforms
+                <span>Listen on all platforms</span>
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7" />
+                  <polyline points="7 7 17 7 17 17" />
+                </svg>
               </a>
+
               <button
                 id="copy-album-btn"
                 type="button"
-                class="w-full sm:w-auto rounded border border-borderSubtle bg-bgBase px-4 py-2 text-center text-xs font-medium text-textMain hover:bg-bgHover transition-colors"
+                class="focus-ring btn-secondary inline-flex h-11 items-center gap-2 rounded-lg px-5 text-sm font-medium"
               >
-                Copy Album Link
+                <svg class="h-4 w-4 shrink-0 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span>Copy album link</span>
               </button>
             </div>
           </div>
+
         </div>
       </div>
     </section>
 
-    <!-- Live Video & Press Downloads -->
-    <section id="video" class="mt-14 border-t border-borderSubtle pt-10">
-      <div class="grid grid-cols-1 gap-8 md:grid-cols-12">
-        
-        <!-- Live Video (7 cols) -->
-        <div class="md:col-span-7">
-          <h2 class="text-xl font-bold tracking-tight text-textMain">
-            Live Video
+    <!-- Live Video & Press Assets (varied proportions: 5 cols / 7 cols, zero empty placeholder box) -->
+    <section class="border-t hairline py-16 sm:py-20">
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-8">
+
+        <!-- Live Video (5 cols) -->
+        <div id="video" class="scroll-mt-20 flex flex-col md:col-span-5">
+          <h2 class="font-serif text-[32px] font-normal leading-[1.15] tracking-[-0.015em] text-ink">
+            Live video
           </h2>
-          <p class="mt-1 text-xs text-textMuted">
-            Rehearsal &amp; live performance footage
+          <p class="mt-2 text-sm text-muted">
+            Rehearsal and live performance footage
           </p>
 
-          <div class="mt-4 overflow-hidden rounded border border-borderSubtle bg-bgCard">
-            <div class="aspect-video w-full flex flex-col items-center justify-center bg-[#121110] p-6 text-center">
-              <p class="text-sm font-medium text-textMain">Live Footage Available on Request</p>
-              <p class="mt-1.5 max-w-sm text-xs leading-relaxed text-textMuted">
+          <div class="mt-6 flex flex-1 flex-col justify-between rounded-2xl border hairline bg-surface p-6">
+            <div>
+              <div class="inline-flex h-10 w-10 items-center justify-center rounded-lg border hairline bg-well text-muted">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18" />
+                  <line x1="7" y1="2" x2="7" y2="22" />
+                  <line x1="17" y1="2" x2="17" y2="22" />
+                  <line x1="2" y1="12" x2="22" y2="12" />
+                  <line x1="2" y1="7" x2="7" y2="7" />
+                  <line x1="2" y1="17" x2="7" y2="17" />
+                  <line x1="17" y1="17" x2="22" y2="17" />
+                  <line x1="17" y1="7" x2="22" y2="7" />
+                </svg>
+              </div>
+
+              <h3 class="mt-5 text-base font-medium text-ink">
+                Live footage available on request
+              </h3>
+
+              <p class="mt-2 text-sm leading-[1.6] text-secondary">
                 Reach out for performance and rehearsal clips when booking or reviewing The Bethany Particle.
               </p>
+
+              <dl class="mt-6 divide-y divide-[rgba(239,233,222,0.08)] border-t hairline text-xs">
+                <div class="flex items-center justify-between py-3">
+                  <dt class="text-muted">Included</dt>
+                  <dd class="font-mono text-secondary">Live &amp; rehearsal clips</dd>
+                </div>
+                <div class="flex items-center justify-between py-3">
+                  <dt class="text-muted">Delivery</dt>
+                  <dd class="font-mono text-secondary">Direct private link</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="mt-6">
               <a
                 href="mailto:thebethanyparticle@gmail.com?subject=Live%20Video%20Request%20%E2%80%94%20The%20Bethany%20Particle"
-                class="mt-4 rounded border border-borderSubtle bg-bgCard px-3.5 py-2 text-xs font-medium text-textMain hover:bg-bgHover transition-colors"
+                class="focus-ring btn-secondary inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg px-4 text-sm font-medium"
               >
-                Request Video
+                <svg class="h-4 w-4 shrink-0 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <span>Request video</span>
               </a>
             </div>
           </div>
         </div>
 
-        <!-- Press Photos & Artwork (5 cols) -->
-        <div id="press" class="md:col-span-5 flex flex-col justify-between">
-          <div>
-            <h2 class="text-xl font-bold tracking-tight text-textMain">
-              Press Assets
-            </h2>
-            <p class="mt-1 text-xs text-textMuted">
-              High-resolution files for flyers &amp; listings
-            </p>
+        <!-- Press Assets (7 cols) -->
+        <div id="press" class="scroll-mt-20 flex flex-col md:col-span-7">
+          <h2 class="font-serif text-[32px] font-normal leading-[1.15] tracking-[-0.015em] text-ink">
+            Press assets
+          </h2>
+          <p class="mt-2 text-sm text-muted">
+            High-resolution files for flyers, venues, and listings
+          </p>
 
-            <div class="mt-4 rounded border border-borderSubtle bg-bgCard p-5 space-y-4">
-              <p class="text-sm leading-relaxed text-textMuted">
+          <div class="mt-6 flex flex-1 flex-col justify-between rounded-2xl border hairline bg-surface p-6">
+            <div>
+              <p class="text-sm leading-[1.6] text-secondary">
                 Print-ready photos and artwork for promoters, venues, and press coverage.
               </p>
 
-              <ul class="space-y-2 text-xs text-textMain">
-                <li class="flex items-center gap-2">
-                  <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
-                  <span>High-res press photos (300 DPI)</span>
+              <!-- Clean tabular deliverables list -->
+              <ul class="mt-5 divide-y divide-[rgba(239,233,222,0.08)] border-y hairline text-sm">
+                <li class="flex items-center justify-between gap-4 py-3">
+                  <span class="text-ink">High-res press photos</span>
+                  <span class="font-mono text-xs tabular-nums text-muted">300 DPI</span>
                 </li>
-                <li class="flex items-center gap-2">
-                  <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
-                  <span>Album cover artwork</span>
+                <li class="flex items-center justify-between gap-4 py-3">
+                  <span class="text-ink">Album cover artwork</span>
+                  <span class="font-mono text-xs text-muted">Print &amp; web</span>
                 </li>
-                <li class="flex items-center gap-2">
-                  <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
-                  <span>Band logo files</span>
+                <li class="flex items-center justify-between gap-4 py-3">
+                  <span class="text-ink">Band logo files</span>
+                  <span class="font-mono text-xs tabular-nums text-muted">2400 &times; 2400 px</span>
                 </li>
               </ul>
 
-              <div class="flex items-center gap-3 rounded border border-borderSubtle bg-bgBase p-2.5">
-                <img
-                  src="band-logo.jpg"
-                  alt="The Bethany Particle square print logo"
-                  width="64"
-                  height="64"
-                  class="h-16 w-16 shrink-0 rounded-sm bg-white object-contain"
-                />
-                <div class="min-w-0 text-[11px] leading-snug text-textMuted">
-                  <p class="font-medium text-textMain">Official Band Logo</p>
-                  <p class="mt-0.5">2400 &times; 2400 px &bull; 300 DPI</p>
+              <!-- Direct downloadable logo specimen (nested radius: 10px container, 12px padding -> 6px tile) -->
+              <div class="mt-6 flex flex-col gap-4 rounded-[10px] border hairline bg-well p-4 sm:flex-row sm:items-center sm:justify-between">
+                <div class="flex items-center gap-4">
+                  <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-[6px] bg-paper p-2">
+                    <img
+                      src="band-logo.jpg"
+                      alt="The Bethany Particle square print logo"
+                      width="64"
+                      height="64"
+                      class="h-full w-full object-contain"
+                    />
+                  </div>
+                  <div class="min-w-0">
+                    <p class="text-sm font-medium text-ink">Official band logo</p>
+                    <p class="mt-1 font-mono text-xs tabular-nums text-muted">2400 &times; 2400 px · 300 DPI</p>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
                   <a
                     href="band-logo.jpg"
                     download="The-Bethany-Particle-Logo.jpg"
-                    class="mt-1 inline-block text-accent hover:text-accentHover underline underline-offset-2 transition-colors"
+                    class="focus-ring btn-secondary inline-flex h-9 items-center gap-2 rounded-lg px-3 text-xs font-medium"
                   >
-                    Download Logo (JPG)
+                    <svg class="h-4 w-4 shrink-0 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="7 10 12 15 17 10" />
+                      <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    <span>JPG (light)</span>
+                  </a>
+                  <a
+                    href="band-logo-light.png"
+                    download="The-Bethany-Particle-Logo-Light.png"
+                    class="focus-ring btn-secondary inline-flex h-9 items-center gap-2 rounded-lg px-3 text-xs font-medium"
+                  >
+                    <svg class="h-4 w-4 shrink-0 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="7 10 12 15 17 10" />
+                      <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    <span>PNG (dark)</span>
                   </a>
                 </div>
               </div>
+            </div>
 
-              <div class="pt-1">
-                <a
-                  href="mailto:thebethanyparticle@gmail.com?subject=Press%20Assets%20Request%20%E2%80%94%20The%20Bethany%20Particle"
-                  class="block w-full rounded border border-borderSubtle bg-bgBase px-4 py-2.5 text-center text-xs font-medium text-textMain hover:bg-bgHover transition-colors"
-                >
-                  Request Press Files
-                </a>
-              </div>
+            <div class="mt-6">
+              <a
+                href="mailto:thebethanyparticle@gmail.com?subject=Press%20Assets%20Request%20%E2%80%94%20The%20Bethany%20Particle"
+                class="focus-ring btn-secondary inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg px-4 text-sm font-medium"
+              >
+                <svg class="h-4 w-4 shrink-0 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <span>Request press files</span>
+              </a>
             </div>
           </div>
         </div>
@@ -397,52 +673,99 @@
       </div>
     </section>
 
-    <!-- Booking & Contact Footer -->
-    <footer id="booking" class="mt-14 border-t border-borderSubtle pt-10 pb-6">
-      <div class="rounded border border-borderSubtle bg-bgCard p-6 sm:p-8">
-        <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
-          <div class="space-y-2">
-            <p class="text-xs font-medium uppercase tracking-widest text-accent">
-              Booking &amp; Inquiries
-            </p>
-            <h2 class="text-2xl font-bold tracking-tight text-textMain">
-              Get in Touch
-            </h2>
-            <p class="max-w-md text-sm leading-relaxed text-textMuted">
-              Available for live shows, support slots, and album release dates. Reach out directly by email.
-            </p>
-          </div>
+  </main>
 
-          <div class="flex flex-col items-start sm:items-end gap-2.5">
+  <!-- Booking & Footer -->
+  <footer id="booking" class="scroll-mt-20 border-t hairline">
+    <div class="mx-auto max-w-5xl px-6 py-16 sm:px-8 sm:py-20">
+      <div class="grid grid-cols-1 items-end gap-8 md:grid-cols-12">
+
+        <div class="md:col-span-6">
+          <p class="font-mono text-xs tracking-[0.01em] text-accentText">
+            Booking and inquiries
+          </p>
+          <h2 class="mt-3 font-serif text-[32px] font-normal leading-[1.15] tracking-[-0.015em] text-ink sm:text-[36px]">
+            Get in touch
+          </h2>
+          <p class="mt-3 max-w-md text-[15px] leading-[1.65] text-secondary">
+            Available for live shows, support slots, and album release dates. Reach out directly by email.
+          </p>
+        </div>
+
+        <div class="flex flex-col items-start gap-4 md:col-span-6 md:items-end">
+          <a
+            href="mailto:thebethanyparticle@gmail.com?subject=Booking%20Inquiry%20%E2%80%94%20The%20Bethany%20Particle"
+            id="booking-email-display"
+            class="focus-ring rounded font-serif text-[24px] font-normal leading-tight text-ink underline decoration-[rgba(239,233,222,0.28)] underline-offset-4 transition-colors duration-150 hover:decoration-accent sm:text-[28px] break-all"
+          >
+            thebethanyparticle@gmail.com
+          </a>
+
+          <div class="flex flex-wrap items-center gap-3">
             <a
               href="mailto:thebethanyparticle@gmail.com?subject=Booking%20Inquiry%20%E2%80%94%20The%20Bethany%20Particle"
-              id="booking-email-display"
-              class="text-base sm:text-lg font-semibold text-textMain underline decoration-borderSubtle underline-offset-4 hover:decoration-accent transition-colors break-all"
+              class="focus-ring btn-primary inline-flex h-10 items-center gap-2 rounded-lg px-4 text-sm font-medium"
             >
-              thebethanyparticle@gmail.com
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <span>Send email</span>
             </a>
+
             <button
               id="copy-email-btn"
               type="button"
-              class="rounded border border-borderSubtle bg-bgBase px-3.5 py-1.5 text-xs font-medium text-textMain hover:bg-bgHover transition-colors"
+              class="focus-ring btn-secondary inline-flex h-10 items-center gap-2 rounded-lg px-4 text-sm font-medium"
             >
-              Copy Email Address
+              <svg class="h-4 w-4 shrink-0 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span>Copy email address</span>
             </button>
           </div>
         </div>
 
-        <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-borderSubtle pt-5 text-xs text-textMuted">
-          <span>&copy; 2026 The Bethany Particle &bull; California</span>
-          <div class="flex flex-wrap gap-4">
-            <a href="https://distrokid.com/hyperfollow/thebethanyparticle/the-burden-of-a-soul?ref=release" target="_blank" rel="noopener noreferrer" class="hover:text-textMain transition-colors">Listen on DistroKid</a>
-            <a href="mailto:thebethanyparticle@gmail.com" class="hover:text-textMain transition-colors">Email</a>
-            <a href="#bio" class="hover:text-textMain transition-colors">Back to top</a>
-          </div>
+      </div>
+
+      <!-- Quiet colophon -->
+      <div class="mt-16 flex flex-wrap items-center justify-between gap-4 border-t hairline pt-6 text-xs text-muted">
+        <div class="inline-flex items-center gap-2 font-mono tabular-nums">
+          <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <ellipse cx="12" cy="12" rx="9" ry="4.5" transform="rotate(45 12 12)" stroke="#8a847a" stroke-width="1.4" />
+            <ellipse cx="12" cy="12" rx="9" ry="4.5" transform="rotate(-45 12 12)" stroke="#8a847a" stroke-width="1.4" />
+            <circle cx="18" cy="6" r="1.5" fill="#d47052" />
+            <circle cx="18" cy="18" r="1.5" fill="#d47052" />
+          </svg>
+          <span>&copy; 2026 The Bethany Particle · California</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6 text-sm text-secondary">
+          <a
+            href="https://distrokid.com/hyperfollow/thebethanyparticle/the-burden-of-a-soul?ref=release"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="focus-ring rounded transition-colors duration-150 hover:text-ink"
+          >
+            DistroKid
+          </a>
+          <a
+            href="mailto:thebethanyparticle@gmail.com"
+            class="focus-ring rounded transition-colors duration-150 hover:text-ink"
+          >
+            Email
+          </a>
+          <a
+            href="#top"
+            class="focus-ring rounded transition-colors duration-150 hover:text-ink"
+          >
+            Back to top
+          </a>
         </div>
       </div>
-    </footer>
-
-  </div>
+    </div>
+  </footer>
 
   <!-- Minimal Vanilla JS -->
   <script>
@@ -452,11 +775,11 @@
       const toastText = document.getElementById('toast-message');
       if (!toast || !toastText) return;
       toastText.textContent = msg;
-      toast.classList.remove('hidden');
+      toast.classList.remove('is-hidden');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-      }, 2800);
+        toast.classList.add('is-hidden');
+      }, 2600);
     }
 
     // Legacy clipboard fallback for non-HTTPS or restricted contexts
@@ -501,15 +824,36 @@
         }
       }
 
-      // Copy Bio
+      // Mobile navigation menu
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+      if (menuBtn && mobileMenu) {
+        const setMenuOpen = (open) => {
+          menuBtn.setAttribute('aria-expanded', String(open));
+          mobileMenu.classList.toggle('hidden', !open);
+          if (iconOpen) iconOpen.classList.toggle('hidden', open);
+          if (iconClose) iconClose.classList.toggle('hidden', !open);
+        };
+        menuBtn.addEventListener('click', () => {
+          setMenuOpen(menuBtn.getAttribute('aria-expanded') !== 'true');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => setMenuOpen(false));
+        });
+      }
+
+      // Copy Bio (exact approved third-person press bio)
       const copyBioBtn = document.getElementById('copy-bio-btn');
       if (copyBioBtn) {
         copyBioBtn.addEventListener('click', () => {
           const oneLiner = document.getElementById('one-liner-text').textContent.trim();
-          const paragraphs = Array.from(document.querySelectorAll('#full-bio-container p'))
-            .map(p => p.textContent.trim())
+          const bioParagraphs = Array.from(document.querySelectorAll('#full-bio-container p'))
+            .filter((p) => !p.classList.contains('font-mono'))
+            .map((p) => p.textContent.trim())
             .join('\n\n');
-          copyText(`${oneLiner}\n\n${paragraphs}`, 'Bio copied to clipboard');
+          copyText(`${oneLiner}\n\n${bioParagraphs}`, 'Bio copied to clipboard');
         });
       }
 
