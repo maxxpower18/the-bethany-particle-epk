@@ -339,13 +339,13 @@
             <div class="relative aspect-[4/5] w-full">
               <img
                 id="band-photo-img"
-                src="band-photo.jpg"
+                src="band-photo-web.jpg"
                 alt="Bethany and Ari of The Bethany Particle standing outdoors in front of ivy in California sunlight"
-                width="960"
-                height="1200"
+                width="1200"
+                height="1698"
                 fetchpriority="high"
                 class="h-full w-full object-cover object-top"
-                onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src='01-20261206_132449(1).jpg';}else{showPhotoFallback(this);}"
+                onerror="if(!this.dataset.triedFull){this.dataset.triedFull='1';this.src='band-photo.jpg';}else if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src='01-20261206_132449(1).jpg';}else{showPhotoFallback(this);}"
               />
 
               <!-- Fallback if photo fails to load -->
@@ -595,8 +595,17 @@
               <!-- Clean tabular deliverables list -->
               <ul class="mt-5 divide-y divide-[rgba(239,233,222,0.08)] border-y hairline text-sm">
                 <li class="flex items-center justify-between gap-4 py-3">
-                  <span class="text-ink">High-res press photos</span>
-                  <span class="font-mono text-xs tabular-nums text-muted">300 DPI</span>
+                  <span class="text-ink">High-res press photo</span>
+                  <div class="flex items-center gap-3">
+                    <span class="font-mono text-xs tabular-nums text-muted">2400 &times; 3395 px · 300 DPI</span>
+                    <a
+                      href="band-photo.jpg"
+                      download="The-Bethany-Particle-Press-Photo.jpg"
+                      class="focus-ring rounded font-mono text-xs text-accentText underline decoration-[rgba(224,130,101,0.35)] underline-offset-4 transition-colors duration-150 hover:text-ink hover:decoration-ink"
+                    >
+                      JPG
+                    </a>
+                  </div>
                 </li>
                 <li class="flex items-center justify-between gap-4 py-3">
                   <span class="text-ink">Album cover artwork</span>
@@ -604,11 +613,11 @@
                 </li>
                 <li class="flex items-center justify-between gap-4 py-3">
                   <span class="text-ink">Band logo files</span>
-                  <span class="font-mono text-xs tabular-nums text-muted">2400 &times; 2400 px</span>
+                  <span class="font-mono text-xs tabular-nums text-muted">2400 px JPG · 1200 px PNG</span>
                 </li>
               </ul>
 
-              <!-- Direct downloadable logo specimen (nested radius: 10px container, 12px padding -> 6px tile) -->
+              <!-- Direct downloadable logo specimen (nested radius: 10px container, 16px padding -> 6px tile) -->
               <div class="mt-6 flex flex-col gap-4 rounded-[10px] border hairline bg-well p-4 sm:flex-row sm:items-center sm:justify-between">
                 <div class="flex items-center gap-4">
                   <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-[6px] bg-paper p-2">
@@ -622,14 +631,14 @@
                   </div>
                   <div class="min-w-0">
                     <p class="text-sm font-medium text-ink">Official band logo</p>
-                    <p class="mt-1 font-mono text-xs tabular-nums text-muted">2400 &times; 2400 px · 300 DPI</p>
+                    <p class="mt-1 font-mono text-xs tabular-nums text-muted">300 DPI · Light print &amp; dark PNG</p>
                   </div>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2 shrink-0">
                   <a
                     href="band-logo.jpg"
-                    download="The-Bethany-Particle-Logo.jpg"
+                    download="The-Bethany-Particle-Logo-2400px.jpg"
                     class="focus-ring btn-secondary inline-flex h-9 items-center gap-2 rounded-lg px-3 text-xs font-medium"
                   >
                     <svg class="h-4 w-4 shrink-0 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -637,11 +646,11 @@
                       <polyline points="7 10 12 15 17 10" />
                       <line x1="12" y1="15" x2="12" y2="3" />
                     </svg>
-                    <span>JPG (light)</span>
+                    <span>JPG · 2400 px</span>
                   </a>
                   <a
                     href="band-logo-light.png"
-                    download="The-Bethany-Particle-Logo-Light.png"
+                    download="The-Bethany-Particle-Logo-Light-1200px.png"
                     class="focus-ring btn-secondary inline-flex h-9 items-center gap-2 rounded-lg px-3 text-xs font-medium"
                   >
                     <svg class="h-4 w-4 shrink-0 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -649,7 +658,7 @@
                       <polyline points="7 10 12 15 17 10" />
                       <line x1="12" y1="15" x2="12" y2="3" />
                     </svg>
-                    <span>PNG (dark)</span>
+                    <span>PNG · 1200 px</span>
                   </a>
                 </div>
               </div>
@@ -814,9 +823,12 @@
     document.addEventListener('DOMContentLoaded', () => {
       const bandPhotoImg = document.getElementById('band-photo-img');
 
-      // Check image state without skipping the alternate filename fallback
+      // Check image state without skipping fallback chain
       if (bandPhotoImg && bandPhotoImg.complete && bandPhotoImg.naturalWidth === 0) {
-        if (!bandPhotoImg.dataset.triedAlt) {
+        if (!bandPhotoImg.dataset.triedFull) {
+          bandPhotoImg.dataset.triedFull = '1';
+          bandPhotoImg.src = 'band-photo.jpg';
+        } else if (!bandPhotoImg.dataset.triedAlt) {
           bandPhotoImg.dataset.triedAlt = '1';
           bandPhotoImg.src = '01-20261206_132449(1).jpg';
         } else {
